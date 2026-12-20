@@ -2,7 +2,8 @@
 from pathlib import Path
 import hashlib
 import io
-import urllib.request
+import subprocess
+import tempfile
 import zipfile
 import numpy as np
 
@@ -11,8 +12,12 @@ SHA = "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
 
 def download(root=Path("data/ml-100k")):
     root = Path(root)
-    with urllib.request.urlopen(URL, timeout=90) as response:
-        raw = response.read()
+    # Native curl uses the runner's configured certificate trust; never disable TLS verification.
+    with tempfile.TemporaryDirectory() as temp:
+        archive = Path(temp) / "ml-100k.zip"
+        subprocess.run(["curl", "--fail", "--location", "--retry", "2", "--max-time", "90",
+                        "--output", str(archive), URL], check=True)
+        raw = archive.read_bytes()
     if hashlib.sha256(raw).hexdigest() != SHA:
         raise ValueError("Dataset digest mismatch")
     root.mkdir(parents=True, exist_ok=True)
