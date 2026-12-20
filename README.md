@@ -4,7 +4,7 @@ A CPU-first, reproducible research prototype on MovieLens 100K. It implements fo
 
 ## Reproduction (PowerShell)
 
-Requires Python 3.11 or 3.12. These commands download the original research dataset from GroupLens and verify its SHA-256. Read the dataset terms before using it.
+Requires Python 3.11 or 3.12 and curl (native trusted HTTPS). These commands download the original research dataset from GroupLens and verify its SHA-256. Read the dataset terms before using it.
 
 ```powershell
 git clone https://github.com/Ashok-kumar-banoth/personalized-recommendation-mlops.git
@@ -76,5 +76,9 @@ ALS-16 increased coverage vs popularity, but its paired user-bootstrap 95% inter
 [GroupLens MovieLens 100K](https://grouplens.org/datasets/movielens/100k/) is publicly downloadable for research subject to attribution, non-endorsement, no redistribution without permission, and no commercial/revenue-bearing use without permission. Dataset/model artifacts remain local; only aggregate experimental results and original code are committed. No personal demographics are loaded. Read the original archive README for full terms.
 
 Citation: F. Maxwell Harper and Joseph A. Konstan (2015). The MovieLens Datasets: History and Context. ACM TiiS 5(4), Article 19. https://doi.org/10.1145/2827872.
+
+## CI scope and known constraint
+
+Push and pull request CI reproduce the synthetic quality report and run the full 24-test suite on Ubuntu/Windows × Python 3.11/3.12. A manual workflow dispatch also attempts the real MovieLens download and quality check. Two initial hosted attempts (Python urllib and native curl) failed on the runners due to upstream TLS issuer validation, after offline tests passed. No TLS bypass or raw dataset upload is used. Real MovieLens metrics are verified through repeated local Linux runs, not hosted Windows reproduction.
 
 See [design and interview notes](docs/DESIGN.md) for derivations, limitations and tradeoffs.

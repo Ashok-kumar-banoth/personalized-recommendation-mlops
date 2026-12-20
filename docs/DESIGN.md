@@ -30,6 +30,10 @@ Serve via Python ThreadingHTTPServer bound to loopback only; typed integer bound
 
 A two-tower neural model maps user and item features independently to embeddings, often trained with sampled softmax or contrastive loss. ID-only towers without richer features mostly resemble MF at this scale; data could overfit, increase dependency and obscure a simple baseline. Approximate nearest-neighbor FAISS is valuable at huge catalogs when exact dot products fail latency/memory budgets. With 1,628 eligible catalog items exact retrieval is cheap, unbiased by ANN recall and easy to reproduce. A separate personalized reranker needs candidate impressions and attributes/context to learn relevance/diversity beyond MF; this dataset has no exposure logs. Introducing a guessed second-stage label could leak information. Future work: evaluate content-based cold-item/user onboarding, exact vs ANN recall/latency, reranking against a held-out candidate set, exposure-aware evaluation and online A/B testing with real consent. Do not claim these were implemented.
 
+## CI scope
+
+Push/PR workflows test all modules and verify deterministic synthetic metrics across Windows and Linux. Manual dispatch additionally attempts the real dataset benchmark. Hosted dataset downloads failed with certificate-chain verification errors, so required CI is intentionally independent of the external archive; real results were reproduced locally on Linux. Never disable TLS or redistribute the archive to satisfy CI.
+
 ## References
 - GroupLens MovieLens 100K: https://grouplens.org/datasets/movielens/100k/
 - Harper & Konstan, 2015, DOI 10.1145/2827872.
